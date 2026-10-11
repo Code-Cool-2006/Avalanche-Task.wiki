@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Guard App (Mobile)</h1>
 <p>A mobile app for security staff at the theatre entrance. Scan the customer's QR ticket and instantly see whether to let them in.</p>
-<p>Repo: <code>&lt;link-to-guard-app-repo&gt;</code></p>
+<p>Repo: <code>https://github.com/Code-Cool-2006/Movie_scan</code></p>
 <h2>Features</h2>
 <h3>Scan tickets</h3>
 <ul>
