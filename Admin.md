@@ -2,7 +2,7 @@
 
 The control room for theatre admins to manage movies, shows, bookings and guards.
 
-Repo: ``
+Repo: `https://github.com/VedMuchandikar/MovieBooking`
 
 ## Features
 
