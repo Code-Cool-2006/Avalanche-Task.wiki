@@ -1,66 +1,69 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Admin Panel</h1>
-<p>React + Vite. Used by theatre admins to manage the catalogue, shows, bookings and guards.</p>
-<p>Repo: <code>&lt;link-to-admin-repo&gt;</code></p>
-<h2>Features</h2>
-<p><strong>Dashboard</strong></p>
-<ul>
-<li>KPI cards: today's bookings, revenue, users, active shows</li>
-<li>Revenue chart (7 / 30 days), top movies, occupancy per show</li>
-<li>Live entry counter (entered / booked)</li>
-</ul>
-<p><strong>Management</strong></p>
-<ul>
-<li>Movies: add, edit, archive (Now Showing / Upcoming / Archived)</li>
-<li>Theatres, screens and seat layout generator (rows, seats per row, tiers)</li>
-<li>Shows: create with tier prices, overlap prevention, bulk create, cancel</li>
-<li>Bookings: search, filters, detail view, admin cancel, CSV export</li>
-<li>Guards: create account, assign theatre, deactivate, reset password</li>
-<li>Entry logs: every scan with guard, result and time</li>
-<li>Users: list, booking history, enable / disable</li>
-<li>Reports: revenue by movie, theatre and date range</li>
-</ul>
-<h2>Pages</h2>
-<pre><code>/            Dashboard
-/movies      Movies
-/theatres    Theatres, screens, seat layout
-/shows       Shows
-/bookings    Bookings
-/staff       Guards
-/scan-logs   Entry logs
-/users       Users
-/reports     Reports
-</code></pre>
-<h2>Access</h2>
-<p>Only users with <code>role = 'admin'</code> can log in. Every admin API route also checks the role on the server.</p>
-<h2>Setup</h2>
-<pre><code class="language-bash">cd admin
-npm install
-cp .env.example .env     # set VITE_API_URL
-npm run dev              # http://localhost:5174
-</code></pre>
-<h2>Admin API</h2>
+# Admin Panel
 
-Method | Path | Purpose
--- | -- | --
-CRUD | /api/admin/movies, /theatres, /screens, /shows | Catalogue
-POST | /api/admin/shows/bulk | Bulk show creation
-GET | /api/admin/bookings | List / search
-POST | /api/admin/bookings/:id/cancel | Admin cancel
-POST | /api/admin/staff | Create guard and assign theatre
-PATCH | /api/admin/staff/:id | Deactivate / reassign
-GET | /api/admin/stats | Dashboard numbers
-GET | /api/admin/scan-logs | Entry logs
-GET | /api/admin/reports/revenue | Revenue reports
+The control room for theatre admins to manage movies, shows, bookings and guards.
 
+Repo: ``
 
-<h2>Safety rules</h2>
-<ul>
-<li>Movies, theatres and shows with bookings are archived, not deleted</li>
-<li>Confirm dialogs on cancel, delete and deactivate</li>
-<li>An admin cannot disable their own account</li>
-</ul>
-<p>Back to [[Home]]</p></body></html><!--EndFragment-->
-</body>
-</html>
+## Features
+
+### Dashboard
+- Summary cards: today's bookings, today's revenue, total users, active shows
+- Revenue chart for the last 7 and 30 days
+- Top movies by tickets sold
+- Occupancy for each show
+- Live entry counter showing how many ticket holders have entered
+
+### Movies
+- Add, edit and archive movies
+- Poster, trailer, genre, language, duration and rating
+- Status: Now Showing, Upcoming or Archived
+- Search and filters
+
+### Theatres, screens and seats
+- Add theatres and their screens
+- Seat layout generator: choose rows and seats per row
+- Seat tiers (regular, premium, recliner) with different prices
+- Aisle gaps and disabled seats
+
+### Shows
+- Create shows with movie, screen, time and prices per tier
+- Warning when two shows overlap on the same screen
+- Bulk create the same movie across several time slots and dates
+- Edit or cancel a show
+
+### Bookings
+- Search all bookings by booking ID, customer or movie
+- Filter by status, date, show or theatre
+- Booking detail view with seats, amount and entry status
+- Cancel a booking on a customer's behalf
+- Export bookings to CSV
+
+### Guards
+- Create guard accounts and assign them to a theatre
+- Deactivate a guard or reset their password
+
+### Entry logs
+- Every ticket scan with time, guard and result (admitted or rejected, with reason)
+- Filter by show, guard or result
+- Booked vs entered report for each show
+
+### Users
+- List of customers with their booking history
+- Enable or disable accounts
+
+### Reports
+- Revenue by movie, theatre and date range
+- Occupancy per theatre
+
+## Safety
+
+- Only admin accounts can sign in
+- Movies and shows that already have bookings are archived instead of deleted
+- Confirmation prompts before cancelling, deleting or deactivating
+- Admins cannot disable their own account
+
+## Built with
+
+React, Vite
+
+Back to [[Home]]
